@@ -8,6 +8,20 @@
       "when": 1798375812476,
       "tag": "0000_create_users",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798465846087,
+      "tag": "0001_create-reminders",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798467190445,
+      "tag": "0002_create-reminder-alerts",
+      "breakpoints": true
     }
   ]
 }
