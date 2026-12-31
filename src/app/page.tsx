@@ -23,7 +23,7 @@ async function UserPanel() {
 
     return (
         <>
-            <p>Signed in!!!</p>
+            <p>Hello {session.user.name}!!!</p>
             <AddNewReminder />
 
             <ReminderList userId={session.user.id} />
