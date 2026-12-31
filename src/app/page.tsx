@@ -2,6 +2,8 @@ import { headers } from 'next/headers';
 import { Suspense } from 'react';
 import { SignInButton, SignOutButton } from '@/components/auth-buttons';
 import { auth } from '@/lib/auth';
+import {AddNewReminder} from "@/components/reminder-form";
+import {ReminderList} from "@/components/reminder-list";
 
 export default function Home() {
     return (
@@ -22,7 +24,12 @@ async function UserPanel() {
     return (
         <>
             <p>Signed in!!!</p>
+            <AddNewReminder />
+
+            <ReminderList userId={session.user.id} />
+
             <SignOutButton />
+
         </>
     );
 }
