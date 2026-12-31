@@ -2,7 +2,7 @@ import {
     pgTable,
     uuid,
     varchar,
-    timestamp,
+    timestamp, boolean, text
 } from 'drizzle-orm/pg-core';
 
 export const users = pgTable('users', {
@@ -10,18 +10,17 @@ export const users = pgTable('users', {
         .defaultRandom()
         .primaryKey(),
 
-    firstName: varchar('first_name', { length: 255 })
+    name: varchar('name', { length: 255 })
         .notNull(),
 
-    lastName: varchar('last_name', { length: 255 }),
+    emailVerified: boolean('email_verified').default(false)
+        .notNull(),
 
+    image: text('image'),
+    
     email: varchar('email', { length: 255 })
         .notNull()
         .unique(),
-
-    deletedAt: timestamp('deleted_at', {
-        withTimezone: true,
-    }),
 
     createdAt: timestamp('created_at', {
         withTimezone: true,

@@ -22,6 +22,13 @@
       "when": 1798467190445,
       "tag": "0002_create-reminder-alerts",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798470735949,
+      "tag": "0003_add-auth-tables",
+      "breakpoints": true
     }
   ]
 }
