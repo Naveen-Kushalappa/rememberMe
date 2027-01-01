@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+:root {
+    color-scheme: light dark;
+    --page: light-dark(#ffffff, #161214);
+    --ink: light-dark(#221a1d, #f3ecee);
+    --soft: light-dark(#6b5f63, #b3a5aa);
+    --line: light-dark(#e6dcdf, #3a2f33);
+    --band: light-dark(#c4203a, #8a1a2d);
+    --string: light-dark(#c4203a, #f0697d);
+}
+
+@theme inline {
+    --color-page: var(--page);
+    --color-ink: var(--ink);
+    --color-soft: var(--soft);
+    --color-line: var(--line);
+    --color-band: var(--band);
+    --color-string: var(--string);
+}

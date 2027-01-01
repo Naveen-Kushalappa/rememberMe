@@ -1,6 +1,7 @@
 'use client';
 
 import {addReminder} from "@/app/action";
+import {useFormStatus} from "react-dom";
 
 async function handleSubmit(formData: FormData) {
 
@@ -10,9 +11,25 @@ async function handleSubmit(formData: FormData) {
     await addReminder(formData);
 }
 
-export function AddNewReminder() {
+function AddButton() {
+    const { pending } = useFormStatus();
+
     return (
-        <form action={handleSubmit} className="max-w-md mx-auto p-6 space-y-4">
+        <button
+            type="submit"
+            disabled={pending}
+            className="min-h-12 cursor-pointer rounded-lg bg-band px-5 font-semibold text-white hover:brightness-110 disabled:opacity-60"
+        >
+            {pending ? 'Adding' : 'Add reminder'}
+        </button>
+    );
+}
+
+export function AddNewReminder() {
+    const field =
+        'mt-1 block min-h-12 w-full rounded-lg border border-line bg-page px-3 text-base focus-visible:outline-2 focus-visible:outline-string';
+    return (
+        <form action={handleSubmit} className="grid gap-4 sm:grid-cols-[1fr_auto_auto] sm:items-end">
             <div>
                 <label htmlFor="description" className="block text-sm font-medium">
                     What to be reminded?
@@ -22,7 +39,7 @@ export function AddNewReminder() {
                     id="description"
                     name="description"
                     required
-                    className="mt-1 block w-full rounded-md border border-gray-300 p-2"
+                    className={field}
                 />
             </div>
             <div>
@@ -34,12 +51,11 @@ export function AddNewReminder() {
                     id="remindAt"
                     name="remindAt"
                     required={true}
-                    className="mt-1 block w-full rounded-md border border-gray-300 p-2"
+                    className={field}
                 />
             </div>
 
-            <button type="submit">Add reminder</button>
-
+            <AddButton />
         </form>
     )
 }
